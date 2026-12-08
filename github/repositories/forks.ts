@@ -475,3 +475,12 @@ export const sampo = new Fork("sampo", {
 		homepageUrl: "https://chasesunstrom.github.io/sampo/",
 	},
 });
+
+export const volt = new Fork("volt", {
+	sourceOwner: "ChaseSunstrom",
+	sourceRepo: "volt",
+	repository: {
+		description: "A systems language with no runtime and nothing hidden.",
+		homepageUrl: "https://chasesunstrom.github.io/volt/",
+	},
+});
