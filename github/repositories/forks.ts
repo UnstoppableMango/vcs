@@ -466,3 +466,12 @@ export const unstoppableMangoGithubIo = new Fork("UnstoppableMango.github.io", {
 			"Build a Jekyll blog in minutes, without touching the command line.",
 	},
 });
+
+export const sampo = new Fork("sampo", {
+	sourceOwner: "ChaseSunstrom",
+	sourceRepo: "sampo",
+	repository: {
+		description: "The harness of all time.",
+		homepageUrl: "https://chasesunstrom.github.io/sampo/",
+	},
+});
