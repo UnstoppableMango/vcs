@@ -45,7 +45,7 @@ const everybodyCodes = new PublicRepo("everybody-codes", {
 
 const lang = new PublicRepo("lang", {
 	description: "A programming language",
-	requiredChecks: [{ context: "build", integrationId: integrationIds.github }],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
 
 // lang grows toward small milestones grouped into tiers (its README's

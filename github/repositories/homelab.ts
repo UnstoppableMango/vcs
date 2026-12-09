@@ -45,11 +45,5 @@ export const inoculant = new PublicRepo("inoculant", {
 
 export const theclusterLan = new PublicRepo("thecluster.lan", {
 	description: "THECLUSTER in your area",
-	requiredChecks: [
-		{ context: "api", integrationId: integrationIds.github },
-		{ context: "web", integrationId: integrationIds.github },
-		{ context: "docker", integrationId: integrationIds.github },
-		{ context: "nix", integrationId: integrationIds.github },
-		{ context: "helm", integrationId: integrationIds.github },
-	],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
