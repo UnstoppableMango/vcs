@@ -42,19 +42,7 @@ new gh.RepositoryVulnerabilityAlerts(
 
 export const hosts = new PublicRepo("hosts", {
 	description: "My on-prem server infrastructure",
-	requiredChecks: [],
-	// This was jank from the beginning, need to decide on a better way
-	// requiredChecks: gh.getRepositoryFileOutput({
-	// 	file: 'hosts.txt',
-	// 	repository: 'UnstoppableMango/hosts',
-	// }).apply(file => {
-	// 	return file.content.trim().split('\n')
-	// 		.filter(x => !['apollo', 'pik8s0a'].includes(x))
-	// 		.map(x => ({
-	// 			context: `pulumi (${x})`,
-	// 			integrationId: integrationIds.github,
-	// 		}));
-	// }),
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
 
 export const iam = new PrivateRepo("iam", {
