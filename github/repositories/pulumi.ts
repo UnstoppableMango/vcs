@@ -11,13 +11,13 @@ export const vcs = new PublicRepo("vcs", {
 export const pulumiComponents = new PublicRepo("pulumi-components", {
 	description: "Reusable Pulumi component resources",
 	topics: ["pulumi", "iac", "components", "typescript"],
-	requiredChecks: [{ context: "build", integrationId: integrationIds.github }],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
 
 export const pulumi2nix = new PublicRepo("pulumi2nix", {
 	description: "Generate Nix expressions from Pulumi projects",
 	topics: ["pulumi", "nix", "tooling"],
-	requiredChecks: [{ context: "build", integrationId: integrationIds.github }],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
 
 export const pulumiCiMgmt = new gh.Repository(
@@ -131,8 +131,5 @@ addMainRuleset(
 );
 addMainRuleset("pulumi-proxmox", pulumiProxmox.name, { requiredChecks: [] });
 addMainRuleset("pulumi-provider-git", pulumiProviderGit.name, {
-	requiredChecks: [
-		{ context: "build", integrationId: integrationIds.github },
-		{ context: "codegen", integrationId: integrationIds.github },
-	],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });

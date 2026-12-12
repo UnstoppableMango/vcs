@@ -88,7 +88,7 @@ const mangoMtg = new gh.Repository(
 
 const ouranosis = new PublicRepo("ouranosis", {
 	description: "A game-ish kinda thing",
-	requiredChecks: [],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 	pages: { buildType: "workflow" },
 });
 

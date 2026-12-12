@@ -83,9 +83,7 @@ export const resume = new PublicRepo(
 	"resume",
 	{
 		description: "My résumé, codified",
-		requiredChecks: [
-			{ context: "build", integrationId: integrationIds.github },
-		],
+		requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 	},
 	{ aliases: [{ type: "unmango:github:PrivateRepo" }] },
 );
@@ -127,5 +125,5 @@ addMainRuleset("dotfiles", dotfiles.name, {
 	rules: { pullRequest: undefined },
 });
 addMainRuleset("unstoppablemango.io", unstoppablemango_io.name, {
-	requiredChecks: [],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });

@@ -66,7 +66,7 @@ export const xmageDocker = new gh.Repository("xmage-docker", {
 });
 
 export const xmageRuleset = addMainRuleset("xmage-docker", xmageDocker.name, {
-	requiredChecks: [{ context: "Build", integrationId: integrationIds.github }],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
 
 export const mangomu = new PublicRepo("mangomu", {
