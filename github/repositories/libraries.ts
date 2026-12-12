@@ -121,13 +121,13 @@ new gh.RepositoryVulnerabilityAlerts(
 export const godec = new PublicRepo("godec", {
 	description: 'Yet another codec library for Go named "godec"',
 	topics: ["go", "codec", "encode", "decode", "serialization"],
-	requiredChecks: [{ context: "build", integrationId: integrationIds.github }],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
 
 export const ihfs = new PublicRepo("ihfs", {
 	description: "I ❤️ FileSystems!",
 	topics: ["go", "filesystem", "fs", "afero"],
-	requiredChecks: [{ context: "build", integrationId: integrationIds.github }],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
 
 export const nix = new PublicRepo("nix", {
@@ -157,15 +157,8 @@ export const proxmoxClient = new gh.Repository(
 	{ protect: true },
 );
 
-// TODO: use integrationIds.codecov (UnstoppableMango/pulumi-components#58)
-const codecovIntegrationId = 254;
-
 addMainRuleset("CliWrap.FSharp", cliwrapFsharp.name, {
-	requiredChecks: [
-		{ context: "build", integrationId: integrationIds.github },
-		{ context: "codecov/project", integrationId: codecovIntegrationId },
-		{ context: "codecov/project/floor", integrationId: codecovIntegrationId },
-	],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
 addMainRuleset("Docker.Dotnet.FSharp", dockerDotnetFsharp.name, {
 	requiredChecks: [],

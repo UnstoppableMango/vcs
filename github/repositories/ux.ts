@@ -3,17 +3,13 @@ import { integrationIds, PublicRepo } from "pulumi-components";
 export const a2b = new PublicRepo("a2b", {
 	description: "Registry for converter utilities",
 	topics: ["ux", "go", "dotnet", "nix", "codegen"],
-	requiredChecks: [{ context: "build", integrationId: integrationIds.github }],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
 
 export const openapi2go = new PublicRepo("openapi2go", {
 	description: "Converts OpenAPI specifications to Go",
 	topics: ["openapi", "ux", "codegen", "go", "ast"],
-	requiredChecks: [
-		{ context: "build", integrationId: integrationIds.github },
-		{ context: "lint", integrationId: integrationIds.github },
-		{ context: "docker", integrationId: integrationIds.github },
-	],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
 
 export const openapi2terraform = new PublicRepo("openapi2terraform", {
@@ -117,5 +113,5 @@ export const docker2nix = new PublicRepo("docker2nix", {
 export const ux = new PublicRepo("ux", {
 	description: "Expressive artifact conversion pipelines",
 	topics: ["codegen", "go", "nix"],
-	requiredChecks: [{ context: "build", integrationId: integrationIds.github }],
+	requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 });
