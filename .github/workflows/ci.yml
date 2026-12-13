@@ -15,7 +15,9 @@ concurrency:
 
 jobs:
   nix:
-    uses: unmango/ci/.github/workflows/nix-ci.yml@755d205a856dd8a1a0b43c818a9e2b7ca21cd23f
+    uses: unmango/ci/.github/workflows/nix-ci.yml@a134168e2b3a787c0e4fa76bebf0e475611199f4
+    with:
+      cachix-packages: false
     permissions:
       checks: read
       contents: read
@@ -54,7 +56,7 @@ jobs:
 
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
-          name: unmango
+          name: unstoppablemango
 
       - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
         with:
