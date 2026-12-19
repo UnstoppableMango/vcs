@@ -4,5 +4,18 @@
     "github>UnstoppableMango/renovate-config",
     "github>UnstoppableMango/renovate-config:nix",
     "github>UnstoppableMango/renovate-config:nix-deploys"
+  ],
+  "packageRules": [
+    {
+      "description": "Each SDK follows its plugin in flake.lock: the Renovate fixup runs sync-pulumi-sdks.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "@pulumi/command",
+        "@pulumi/github",
+        "@pulumi/gitlab",
+        "@unmango/pulumi-git"
+      ],
+      "enabled": false
+    }
   ]
 }
