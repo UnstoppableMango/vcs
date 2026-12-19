@@ -75,16 +75,25 @@
         let
           gitProvider = inputs'.pulumi-provider-git.packages;
 
+          pluginVersions = {
+            COMMAND_PLUGIN_VERSION = pkgs.pulumiPackages.command.version;
+            GITHUB_PLUGIN_VERSION = pkgs.pulumiPackages.github.version;
+            GITLAB_PLUGIN_VERSION = pkgs.pulumiPackages.gitlab.version;
+            GIT_PLUGIN_VERSION = gitProvider.default.version;
+          };
+
           checkPulumiPlugins = pkgs.writeShellApplication {
             name = "check-pulumi-plugins";
             runtimeInputs = [ pkgs.jq ];
-            runtimeEnv = {
-              COMMAND_PLUGIN_VERSION = pkgs.pulumiPackages.command.version;
-              GITHUB_PLUGIN_VERSION = pkgs.pulumiPackages.github.version;
-              GITLAB_PLUGIN_VERSION = pkgs.pulumiPackages.gitlab.version;
-              GIT_PLUGIN_VERSION = gitProvider.default.version;
-            };
+            runtimeEnv = pluginVersions;
             text = builtins.readFile ./scripts/check-pulumi-plugins.sh;
+          };
+
+          syncPulumiSdks = pkgs.writeShellApplication {
+            name = "sync-pulumi-sdks";
+            runtimeInputs = [ pkgs.bun ];
+            runtimeEnv = pluginVersions;
+            text = builtins.readFile ./scripts/sync-pulumi-sdks.sh;
           };
         in
         {
@@ -113,12 +122,18 @@
               ++ [
                 gitProvider.default
                 checkPulumiPlugins
+                syncPulumiSdks
                 inputs'.mangopkgs.packages.graphify
               ];
 
             shellHook = ''
               check-pulumi-plugins || true
             '';
+          };
+
+          ci.fixup = {
+            runtimeInputs = [ syncPulumiSdks ];
+            steps = [ "sync-pulumi-sdks" ];
           };
 
           treefmt.programs = {
