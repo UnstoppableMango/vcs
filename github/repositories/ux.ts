@@ -67,12 +67,11 @@ export const tdl = new PublicRepo(
 			},
 		},
 		// During a Hercules outage, the main ruleset's admin bypass is the way
-		// to merge (tdl#1366).
+		// to merge.
 		requiredChecks: [{ context: "required", integrationId: integrationIds.github }],
 		// A key given here replaces that rule outright, so pullRequest is
-		// restated in full. Thread resolution is the gate tdl's AGENTS.md
-		// documents: main takes no approving review, and does take a resolved
-		// thread on every comment.
+		// restated in full. Thread resolution is the gate: main takes no
+		// approving review, and does take a resolved thread on every comment.
 		rules: {
 			creation: true,
 			pullRequest: {

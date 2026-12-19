@@ -3,7 +3,7 @@
 
 // export const demosImaugGroup = subgroup("demos-imaug", demosGroup, {
 // 	path: "imaug",
-// 	description: "IMAUG conference talk repos — renamed now that the group name carries the context.",
+// 	description: "IMAUG conference talk repos, renamed now that the group name carries the context.",
 // });
 
 // export const imaug = projectIn(demosImaugGroup, "imaug", {

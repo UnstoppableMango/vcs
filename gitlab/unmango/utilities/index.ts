@@ -49,7 +49,7 @@ export { utilitiesGroup };
 // 	description: "Wireguard CNI plugin",
 // });
 
-// // Referenced by exact name via `extends:` in other repos' renovate.json — do not rename.
+// // Referenced by exact name via `extends:` in other repos' renovate.json, so never rename it.
 // export const renovateConfig = projectIn(utilitiesGroup, "renovate-config", {
 // 	description: "UnstoppableMango's Renovate presets",
 // });

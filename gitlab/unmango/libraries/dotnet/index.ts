@@ -3,7 +3,7 @@
 
 // export const librariesDotnetGroup = subgroup("libraries-dotnet", librariesGroup, {
 // 	path: "dotnet",
-// 	description: "F#/C# packages published to NuGet — names are package IDs, kept as-is.",
+// 	description: "F#/C# packages published to NuGet. Names are package IDs and stay as they are.",
 // });
 
 // export const cliWrapFSharp = projectIn(librariesDotnetGroup, "CliWrap.FSharp", {
