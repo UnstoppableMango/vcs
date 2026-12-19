@@ -3,9 +3,9 @@ import type { PrivateRepo, PublicRepo } from "pulumi-components";
 
 type Label = { color: string; description: string };
 
-// The triage states a repo's docs/agents/triage-labels.md names. Each label is
-// its own resource, so the labels GitHub made with the repository stay
-// unmanaged; `wontfix` is one of them, which is why it is missing here.
+// The triage states the agent skills read. Each label is its own resource,
+// so the labels GitHub made with the repository stay unmanaged; `wontfix`
+// is one of them, which is why it is missing here.
 const triageLabels: Record<string, Label> = {
 	"needs-triage": {
 		color: "fbca04",
@@ -25,10 +25,9 @@ const triageLabels: Record<string, Label> = {
 	},
 };
 
-// The labels /wayfinder reads, per a repo's docs/agents/issue-tracker.md: one
-// for the map issue and one per ticket type. `wayfinder:map` keeps the grey,
-// undescribed look it was first made with. Kept in step with unmango/scm's
-// github/labels.ts.
+// The labels /wayfinder reads: one for the map issue and one per ticket
+// type. `wayfinder:map` keeps the grey, undescribed look it was first made
+// with. Kept in step with unmango/scm's github/labels.ts.
 const wayfinderLabels: Record<string, Label> = {
 	"wayfinder:map": {
 		color: "ededed",

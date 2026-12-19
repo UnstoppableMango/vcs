@@ -178,8 +178,7 @@ const labeledRepos: Record<string, unknown> = {
 // Opt-outs, labels one repository adds, and labels made by hand that need importing before this program
 // can manage them.
 const labelOptions: Record<string, AgentLabelOptions> = {
-	// The code reduction routine's pinned targets issue, which triage skips
-	// (tdl's docs/agents/routines.md).
+	// The code reduction routine's pinned targets issue, which triage skips.
 	tdl: {
 		extraLabels: {
 			"routine:targets": {
@@ -206,8 +205,7 @@ for (const [key, repo] of Object.entries(labeledRepos)) {
 // repository's export like labelOptions.
 const securityOptions: Record<string, SecurityReportingOptions> = {
 	// The OpenSSF Best Practices badge asks for a private way to report a
-	// vulnerability (tdl#1566); tdl's SECURITY.md (tdl#1573) links to the form
-	// this opens.
+	// vulnerability; tdl's SECURITY.md links to the form this opens.
 	tdl: { privateVulnerabilityReporting: true },
 };
 

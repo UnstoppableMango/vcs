@@ -6,22 +6,22 @@
 // 	description: "k8s-proxmox org forks.",
 // });
 
-// // Fork — name matches upstream exactly. Never rename (breaks git remote, forkctl tracking, upstream PR history).
+// // A fork named exactly as upstream. Renaming breaks git remotes, forkctl tracking, and upstream PR history.
 // export const cloudProviderProxmox = projectIn(forksProxmoxGroup, "cloud-provider-proxmox", {
 // 	description: "Kubernetes Cloud Provider for Proxmox VE",
 // });
 
-// // Fork — provider-discovery convention (clusterctl/registry). Never rename.
+// // A fork named for clusterctl's provider discovery. Never rename it.
 // export const clusterApiProviderProxmox = projectIn(forksProxmoxGroup, "cluster-api-provider-proxmox", {
 // 	description: "Cluster API provider implementation for Proxmox VE",
 // });
 
-// // Fork — name matches upstream exactly. Never rename (breaks git remote, forkctl tracking, upstream PR history).
+// // A fork named exactly as upstream. Renaming breaks git remotes, forkctl tracking, and upstream PR history.
 // export const proxmoxGo = projectIn(forksProxmoxGroup, "proxmox-go", {
 // 	description: "Go client package for the Proxmox VE REST API",
 // });
 
-// // Fork — name matches upstream exactly. Never rename (breaks git remote, forkctl tracking, upstream PR history).
+// // A fork named exactly as upstream. Renaming breaks git remotes, forkctl tracking, and upstream PR history.
 // export const pulumiProxmoxve = projectIn(forksProxmoxGroup, "pulumi-proxmoxve", {
 // 	description: "A Pulumi provider for creating and managing Proxmox VE resources",
 // });
