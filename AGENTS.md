@@ -34,6 +34,6 @@ See `docs/agents/domain.md`.
 
 ## Applying
 
-The Pulumi Kubernetes Operator Stack `vcs` in UnstoppableMango/the-cluster (`apps/vcs/stack.yml`) applies `prod`; CI only runs `pulumi preview --diff` on pull requests.
+The Pulumi Kubernetes Operator Stack `vcs` in UnstoppableMango/the-cluster (`apps/vcs/stack.yml`) applies `prod`; CI only runs `pulumi preview --diff`, on pull requests and pushes to `main`.
 The operator applies the head of `main`, so commits that land between two reconciles are never applied on their own.
 A change that must be applied in steps, such as adding an `alias` and later removing it, lands as separate merges, each applied before the next one merges.

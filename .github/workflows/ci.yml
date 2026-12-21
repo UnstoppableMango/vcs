@@ -39,10 +39,9 @@ jobs:
   # Previews only. The Pulumi Kubernetes Operator Stack `vcs` in
   # UnstoppableMango/the-cluster (apps/vcs/stack.yml) applies prod, with a
   # refresh, for each commit on main. Previews are read-only and take no part
-  # in that, so the workflow-level group (one per PR, superseded runs
-  # cancelled) is all the concurrency control they need.
+  # in that, so the workflow-level group is all the concurrency control they
+  # need.
   pulumi:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       id-token: write
