@@ -1,4 +1,5 @@
 import * as gh from "@pulumi/github";
+import * as pulumi from "@pulumi/pulumi";
 import { integrationIds, PrivateRepo, PublicRepo } from "pulumi-components";
 import * as repositories from "./repositories";
 import { addForkPrApproval } from "./repositories/actions";
@@ -217,13 +218,84 @@ for (const [key, opts] of Object.entries(securityOptions)) {
 	addSecurityReporting(kebab(key), repo, opts);
 }
 
-// GitHub refuses the fork PR approval setting on private repositories, so this
-// relies on every unarchived bare gh.Repository here being public.
+// Relies on every unarchived bare gh.Repository here being public.
+const publicName = (repo: unknown) =>
+	repo instanceof PublicRepo
+		? repo.repo.name
+		: repo instanceof gh.Repository
+			? repo.name
+			: undefined;
+
+// GitHub refuses the fork PR approval setting on private repositories.
 for (const [key, repo] of Object.entries(labeledRepos)) {
 	if (key in archived) continue;
-	if (repo instanceof PublicRepo) {
-		addForkPrApproval(kebab(key), repo.repo.name);
-	} else if (repo instanceof gh.Repository) {
-		addForkPrApproval(kebab(key), repo.name);
+	const name = publicName(repo);
+	if (name) addForkPrApproval(kebab(key), name);
+}
+
+// Keyed by Cachix cache name.
+const cachixTokens = new pulumi.Config().requireSecretObject<
+	Record<string, string>
+>("cachixTokens");
+
+// The public Nix repositories, keyed by export like labelOptions.
+const cachixRepos = [
+	"a2b",
+	"cliwrapFsharp",
+	"confit",
+	"docker2nix",
+	"dotfiles",
+	"fenced",
+	"godec",
+	"goreleaser2nix",
+	"gossamer2nix",
+	"hosts",
+	"ideas",
+	"ihfs",
+	"inoculant",
+	"lang",
+	"nix",
+	"nixos",
+	"openapi2go",
+	"ouranosis",
+	"palworldUtils",
+	"patchpad",
+	"piaManualConnections",
+	"pulumi2nix",
+	"pulumiComponents",
+	"pulumiProviderGit",
+	"renovateConfig",
+	"resume",
+	"tdl",
+	"terraformProviderPfSense",
+	"theCluster",
+	"theclusterLan",
+	"unstoppablemango_io",
+	"ux",
+	"vcs",
+	"wireguardCni",
+	"xmageDocker",
+];
+const cachixCaches: Record<string, string> = { tdl: "unmango-tdl" };
+
+for (const key of cachixRepos) {
+	const repo = labeledRepos[key];
+	const repository = publicName(repo);
+	if (!repository) {
+		throw new Error(`cachixRepos names ${key}, which is no public repo`);
 	}
+	const cache = cachixCaches[key] ?? "unstoppablemango";
+	new gh.ActionsSecret(
+		`${kebab(key)}-cachix-auth-token`,
+		{
+			repository,
+			secretName: "CACHIX_AUTH_TOKEN",
+			plaintextValue: cachixTokens.apply((tokens) => {
+				const token = tokens[cache];
+				if (!token) throw new Error(`cachixTokens has no ${cache}`);
+				return token;
+			}),
+		},
+		{ parent: repo as PublicRepo | gh.Repository },
+	);
 }
