@@ -6,9 +6,9 @@
         "@types/bun": "latest"
     },
     "dependencies": {
-        "@pulumi/command": "1.2.1",
+        "@pulumi/command": "1.3.0",
         "@pulumi/github": "6.15.1",
-        "@pulumi/gitlab": "10.5.0",
+        "@pulumi/gitlab": "10.6.0",
         "@pulumi/pulumi": "^3.226.0",
         "@unmango/pulumi-git": "https://github.com/UnstoppableMango/pulumi-provider-git/releases/download/v0.0.5/unmango-pulumi-git-0.0.5.tgz",
         "pulumi-components": "github:UnstoppableMango/pulumi-components"
