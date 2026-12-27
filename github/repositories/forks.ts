@@ -484,3 +484,12 @@ export const volt = new Fork("volt", {
 		homepageUrl: "https://chasesunstrom.github.io/volt/",
 	},
 });
+
+export const azureEmulator = new Fork("azure-emulator", {
+	sourceOwner: "BenMcH",
+	sourceRepo: "azure-emulator",
+	repository: {
+		description:
+			"Run Azure SDK integration tests locally with one in-memory process.",
+	},
+});
