@@ -20,7 +20,6 @@ const adventOfCode = new gh.Repository(
 		name: "advent-of-code",
 		allowAutoMerge: true,
 		allowMergeCommit: false,
-		deleteBranchOnMerge: true,
 		description: "Advent of Code solutions in various languages",
 		hasIssues: true,
 		securityAndAnalysis: {
@@ -128,7 +127,6 @@ const theCluster = new gh.Repository(
 		allowRebaseMerge: false,
 		allowSquashMerge: true,
 		allowUpdateBranch: true,
-		deleteBranchOnMerge: true,
 		description: "Source for THECLUSTER",
 		hasIssues: true,
 		securityAndAnalysis: {

@@ -127,7 +127,6 @@ export const cloudflareTunnelIngressController = new Fork(
 		repository: {
 			description:
 				"🚀 Expose the website directly into the internet! The Kuberntes Ingress Controller based on Cloudflare Tunnel.",
-			deleteBranchOnMerge: true,
 			hasProjects: false,
 		},
 	},
@@ -141,7 +140,6 @@ export const clusterApiProviderProxmox = new Fork(
 		repository: {
 			description: "Cluster API provider implementation for Proxmox VE",
 			allowMergeCommit: false,
-			deleteBranchOnMerge: true,
 			hasProjects: false,
 			hasWiki: false,
 		},

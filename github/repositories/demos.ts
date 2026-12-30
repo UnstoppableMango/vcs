@@ -15,7 +15,6 @@ export const fsharpPropertyTesting = new gh.Repository(
 		allowAutoMerge: true,
 		allowMergeCommit: false,
 		allowUpdateBranch: true,
-		deleteBranchOnMerge: true,
 		description: "Lightning talk for property testing in F#",
 		securityAndAnalysis: {
 			secretScanning: {
@@ -65,7 +64,6 @@ export const pulumiImaug = new gh.Repository(
 		name: "pulumi-imaug",
 		allowAutoMerge: true,
 		allowMergeCommit: false,
-		deleteBranchOnMerge: true,
 		description:
 			"A Pulumi component provider for the Iowa Microsoft Azure User Group presentation",
 		hasIssues: true,

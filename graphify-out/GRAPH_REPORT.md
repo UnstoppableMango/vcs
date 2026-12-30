@@ -1,17 +1,17 @@
-# Graph Report - vcs  (2026-12-27)
+# Graph Report - vcs  (2026-12-30)
 
 ## Corpus Check
-- 90 files · ~17,479 words
+- 91 files · ~17,484 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 4, .lock 2, .patch 1)
 
 ## Summary
-- 482 nodes · 655 edges · 43 communities (22 shown, 21 thin omitted)
+- 483 nodes · 657 edges · 44 communities (23 shown, 21 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.78)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `642b70bb`
+- Built from commit: `d3a38830`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -41,6 +41,7 @@
 - config
 - Pulumi.yaml
 - sync-pulumi-sdks.sh
+- @pulumi/github
 
 ## God Nodes (most connected - your core abstractions)
 1. `pulumi-components` - 19 edges
@@ -49,8 +50,8 @@
 4. `projectIn()` - 15 edges
 5. `subgroup()` - 15 edges
 6. `@pulumi/github` - 14 edges
-7. `ADR 0002: The Forge program declares every repository with an on-prem copy` - 12 edges
-8. `addMainRuleset()` - 10 edges
+7. `addMainRuleset()` - 10 edges
+8. `@pulumi/pulumi` - 8 edges
 9. `with` - 7 edges
 10. `config` - 7 edges
 
@@ -63,8 +64,8 @@
   docs/adr/0002-forge-program-declares-on-prem-repos.md → Pulumi.yaml
 - `Create vs import (pulumi import with parent URN)` --references--> `prod stack config`  [INFERRED]
   .claude/skills/add-repo/SKILL.md → Pulumi.prod.yaml
-- `Read secrets from Key Vault step` --references--> `Key Vault unstoppablemango-pulumi`  [EXTRACTED]
-  .github/workflows/ci.yml → docs/adr/0002-forge-program-declares-on-prem-repos.md
+- `Use the glossary's vocabulary` --conceptually_related_to--> `Seed`  [INFERRED]
+  docs/agents/domain.md → CONTEXT.md
 
 ## Import Cycles
 - None detected.
@@ -74,11 +75,11 @@
 - **Hosting domain model: Forge, Home, Mirror, Mirror hub, Seed, Forge program** — context_forge, context_home, context_mirror, context_mirror_hub, context_seed, context_forge_program [EXTRACTED 1.00]
 - **Pulumi deploy pipeline: CI pulumi job, Key Vault secrets, B2 backend, prod stack** — _github_workflows_ci_pulumi_job, _github_workflows_ci_key_vault_secrets, pulumi_b2_state_backend, pulumi_prod_prod_stack_config, pulumi_vcs_project [INFERRED 0.85]
 
-## Communities (43 total, 21 thin omitted)
+## Communities (44 total, 21 thin omitted)
 
 ### Community 0 - "Nix tooling GitLab groups"
 Cohesion: 0.08
-Nodes (33): aspireGroup, aspire2nix, bufGroup, buf2nix, dockerGroup, docker2nix, goreleaserGroup, goreleaser2nix (+25 more)
+Nodes (34): aspireGroup, aspire2nix, bufGroup, buf2nix, dockerGroup, docker2nix, goreleaserGroup, goreleaser2nix (+26 more)
 
 ### Community 1 - "Forked GitHub repos"
 Cohesion: 0.04
@@ -94,7 +95,7 @@ Nodes (7): terraformProviderGit, terraformProviderPfSense, terraformProviderSmal
 
 ### Community 4 - "GitHub labels and tiers"
 Cohesion: 0.07
-Nodes (25): adventOfCode, everybodyCodes, labeledRepos, labelOptions, lang, langTiers, mangoMtg, ouranosis (+17 more)
+Nodes (27): adventOfCode, everybodyCodes, labeledRepos, labelOptions, lang, langTiers, mangoMtg, ouranosis (+19 more)
 
 ### Community 5 - "TypeScript config"
 Cohesion: 0.10
@@ -105,20 +106,20 @@ Cohesion: 0.11
 Nodes (17): confit, devcontainers, edd, fenced, forkctl, goreleaser2nix, gossamer2nix, ideas (+9 more)
 
 ### Community 7 - "Package dependencies"
-Cohesion: 0.09
-Nodes (25): addForkPrApproval(), ApprovalPolicy, call(), github, scriptHash, dependencies, @pulumi/command@1.2.1, pulumi-components@github:UnstoppableMango/pulumi-compon... (+17 more)
+Cohesion: 0.14
+Nodes (17): dependencies, @pulumi/command@1.2.1, pulumi-components@github:UnstoppableMango/pulumi-compon..., @pulumi/github@6.15.1, @pulumi/gitlab@10.5.0, @unmango/pulumi-git@https://github.com/UnstoppableMango/p..., devDependencies, @types/bun@latest (+9 more)
 
 ### Community 8 - "personal.ts"
-Cohesion: 0.13
-Nodes (14): config, controlPlane, dotfiles, hosts, iam, iamAzureVariables, me, nixos (+6 more)
+Cohesion: 0.10
+Nodes (16): config, controlPlane, dotfiles, hosts, iam, iamAzureVariables, me, nixos (+8 more)
 
 ### Community 9 - "pulumi.ts"
 Cohesion: 0.25
 Nodes (7): pulumi2nix, pulumiCiMgmt, pulumiComponents, pulumiKubernetesTheHardWay, pulumiProviderGit, pulumiProxmox, vcs
 
 ### Community 10 - "Demos and rulesets"
-Cohesion: 0.24
-Nodes (8): ansibleOrchard, fsharpPropertyTesting, gheIac, imaug, pulumiImaug, addMainRuleset(), MainRulesetArgs, @pulumi/github
+Cohesion: 0.25
+Nodes (7): ansibleOrchard, fsharpPropertyTesting, gheIac, imaug, pulumiImaug, addMainRuleset(), MainRulesetArgs
 
 ### Community 11 - "ux.ts"
 Cohesion: 0.10
@@ -164,8 +165,12 @@ Nodes (12): config, git:auth, github:owner, github:token, gitlab:token, vcs:azur
 Cohesion: 0.20
 Nodes (9): backend, url, config, pulumi:tags, description, name, value, runtime (+1 more)
 
+### Community 43 - "@pulumi/github"
+Cohesion: 0.40
+Nodes (4): github, infra, minecraftOperator, @pulumi/github
+
 ## Knowledge Gaps
-- **11 isolated node(s):** `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys`, `check-pulumi-plugins`, `@sapslaj/pulumi-gitea` (+6 more)
+- **11 isolated node(s):** `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys`, `@sapslaj/pulumi-gitea`, `SourceRepo` (+6 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 298 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **21 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -177,12 +182,12 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys` to the rest of the system?**
   _11 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Nix tooling GitLab groups` be split into smaller, more focused modules?**
-  _Cohesion score 0.0798611111111111 - nodes in this community are weakly interconnected._
-- **Why does `@pulumi/pulumi` connect `Package dependencies` to `personal.ts`, `Nix tooling GitLab groups`, `Demos and rulesets`, `GitHub labels and tiers`?**
-  _High betweenness centrality (0.106) - this node is a cross-community bridge._
+  _Cohesion score 0.07836538461538461 - nodes in this community are weakly interconnected._
+- **Why does `@pulumi/pulumi` connect `personal.ts` to `Nix tooling GitLab groups`, `GitHub labels and tiers`, `Package dependencies`, `Demos and rulesets`?**
+  _High betweenness centrality (0.108) - this node is a cross-community bridge._
 - **Should `Forked GitHub repos` be split into smaller, more focused modules?**
   _Cohesion score 0.038461538461538464 - nodes in this community are weakly interconnected._
-- **Why does `@pulumi/github` connect `Demos and rulesets` to `GitHub labels and tiers`, `Utility repos`, `Package dependencies`, `personal.ts`, `pulumi.ts`, `Library repos`, `Application repos`, `Fun repos`, `Operator repos`?**
+- **Why does `@pulumi/github` connect `@pulumi/github` to `GitHub labels and tiers`, `Utility repos`, `Package dependencies`, `personal.ts`, `pulumi.ts`, `Demos and rulesets`, `Library repos`, `Application repos`, `Fun repos`, `Operator repos`?**
   _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Should `Forges, Homes and Mirrors` be split into smaller, more focused modules?**
   _Cohesion score 0.12615384615384614 - nodes in this community are weakly interconnected._

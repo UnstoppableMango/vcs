@@ -8,7 +8,6 @@ export const blockyController = new gh.Repository(
 		name: "blocky-controller",
 		allowAutoMerge: true,
 		allowMergeCommit: false,
-		deleteBranchOnMerge: true,
 		description: "Blocky kubernetes controller sandbox",
 		hasIssues: true,
 		securityAndAnalysis: {
