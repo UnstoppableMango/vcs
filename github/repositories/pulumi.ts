@@ -27,6 +27,7 @@ export const pulumiCiMgmt = new gh.Repository(
 		allowAutoMerge: true,
 		allowMergeCommit: false,
 		allowUpdateBranch: true,
+		deleteBranchOnMerge: true,
 		description: "CI automation for Pulumi providers based on pulumi/ci-mgmt",
 		hasIssues: true,
 		securityAndAnalysis: {
@@ -49,6 +50,7 @@ export const pulumiKubernetesTheHardWay = new gh.Repository(
 		name: "pulumi-kubernetes-the-hard-way",
 		allowAutoMerge: true,
 		allowMergeCommit: false,
+		deleteBranchOnMerge: true,
 		description:
 			"A Pulumi component provider that implements Kelsey Hightower's Kubernetes the Hard Way",
 		hasIssues: true,
@@ -75,6 +77,7 @@ export const pulumiProxmox = new gh.Repository(
 	"pulumi-proxmox",
 	{
 		name: "pulumi-proxmox",
+		deleteBranchOnMerge: true,
 		hasIssues: true,
 		securityAndAnalysis: {
 			secretScanning: {
@@ -99,6 +102,7 @@ export const pulumiProviderGit = new gh.Repository(
 		name: "pulumi-provider-git",
 		allowAutoMerge: true,
 		allowMergeCommit: false,
+		deleteBranchOnMerge: true,
 		description:
 			"Pulumi provider for managing the desired state of git repositories, bridged from terraform-provider-git",
 		hasIssues: true,

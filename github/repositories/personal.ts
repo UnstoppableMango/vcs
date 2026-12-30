@@ -17,6 +17,7 @@ export const dotfiles = new gh.Repository(
 		allowMergeCommit: false,
 		allowRebaseMerge: false,
 		allowSquashMerge: true,
+		deleteBranchOnMerge: true,
 		hasIssues: true,
 		securityAndAnalysis: {
 			secretScanning: {
@@ -94,6 +95,7 @@ export const unstoppablemango_io = new gh.Repository(
 		allowAutoMerge: true,
 		allowMergeCommit: false,
 		allowRebaseMerge: false,
+		deleteBranchOnMerge: true,
 		description: "A website about me for random garbage",
 		hasIssues: true,
 		securityAndAnalysis: {

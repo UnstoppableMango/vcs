@@ -9,6 +9,7 @@ export const audio = new gh.Repository(
 		allowAutoMerge: true,
 		allowMergeCommit: false,
 		allowRebaseMerge: false,
+		deleteBranchOnMerge: true,
 		hasIssues: true,
 		securityAndAnalysis: {
 			secretScanning: {
@@ -36,6 +37,7 @@ export const http = new gh.Repository(
 		allowAutoMerge: true,
 		allowMergeCommit: false,
 		allowUpdateBranch: true,
+		deleteBranchOnMerge: true,
 		hasIssues: true,
 		securityAndAnalysis: {
 			secretScanning: {
@@ -64,6 +66,7 @@ export const rest = new gh.Repository(
 	{
 		name: "rest",
 		allowMergeCommit: false,
+		deleteBranchOnMerge: true,
 		description: "Just another .NET REST client",
 		hasIssues: true,
 		securityAndAnalysis: {
@@ -92,6 +95,7 @@ export const xml = new gh.Repository(
 	{
 		name: "xml",
 		allowMergeCommit: false,
+		deleteBranchOnMerge: true,
 		description: "A .NET XML serializer",
 		hasIssues: true,
 		securityAndAnalysis: {

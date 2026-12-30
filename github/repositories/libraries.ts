@@ -10,6 +10,7 @@ export const cliwrapFsharp = new gh.Repository(
 		allowMergeCommit: false,
 		allowRebaseMerge: false,
 		allowUpdateBranch: true,
+		deleteBranchOnMerge: true,
 		description: "Idiomatic F# support for CliWrap",
 		topics: ["shell", "cli", "fsharp", "dotnet", "process"],
 		hasIssues: true,
@@ -45,6 +46,7 @@ export const dockerDotnetFsharp = new gh.Repository(
 		allowAutoMerge: true,
 		allowMergeCommit: false,
 		allowUpdateBranch: true,
+		deleteBranchOnMerge: true,
 		description: "Idiomatic F# support for Docker.DotNet",
 		hasIssues: true,
 		securityAndAnalysis: {
@@ -68,6 +70,7 @@ export const dockerFsharp = new gh.Repository(
 		allowAutoMerge: true,
 		allowMergeCommit: false,
 		allowUpdateBranch: true,
+		deleteBranchOnMerge: true,
 		description: "Docker computation expression and client written in F#",
 		hasIssues: true,
 		securityAndAnalysis: {
@@ -90,6 +93,7 @@ export const dotnetProxmoxClient = new gh.Repository(
 		name: "dotnet-proxmox-client",
 		allowAutoMerge: true,
 		allowMergeCommit: false,
+		deleteBranchOnMerge: true,
 		description: ".NET client for the Proxmox REST API",
 		hasIssues: true,
 		hasWiki: true,
@@ -137,6 +141,7 @@ export const proxmoxClient = new gh.Repository(
 	{
 		name: "proxmox-client",
 		allowMergeCommit: false,
+		deleteBranchOnMerge: true,
 		description: "Proxmox client libraries generated via OpenAPI Generator",
 		hasIssues: true,
 		securityAndAnalysis: {

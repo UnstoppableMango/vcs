@@ -20,6 +20,7 @@ const adventOfCode = new gh.Repository(
 		name: "advent-of-code",
 		allowAutoMerge: true,
 		allowMergeCommit: false,
+		deleteBranchOnMerge: true,
 		description: "Advent of Code solutions in various languages",
 		hasIssues: true,
 		securityAndAnalysis: {
@@ -70,6 +71,7 @@ const mangoMtg = new gh.Repository(
 	"mango-mtg",
 	{
 		name: "mango-mtg",
+		deleteBranchOnMerge: true,
 		description: "Digital Magic: The Gathering",
 		hasIssues: true,
 		securityAndAnalysis: {
@@ -95,6 +97,7 @@ const palumiWorld = new gh.Repository(
 	"palumi-world",
 	{
 		name: "palumi-world",
+		deleteBranchOnMerge: true,
 		description: "My Palworld install",
 		hasIssues: true,
 		hasProjects: true,
@@ -127,6 +130,7 @@ const theCluster = new gh.Repository(
 		allowRebaseMerge: false,
 		allowSquashMerge: true,
 		allowUpdateBranch: true,
+		deleteBranchOnMerge: true,
 		description: "Source for THECLUSTER",
 		hasIssues: true,
 		securityAndAnalysis: {

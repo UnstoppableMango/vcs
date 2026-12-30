@@ -44,6 +44,7 @@ export const xmageDocker = new gh.Repository("xmage-docker", {
 	allowMergeCommit: false,
 	allowRebaseMerge: false,
 	allowSquashMerge: true,
+	deleteBranchOnMerge: true,
 	topics: [
 		"xmage",
 		"docker",
