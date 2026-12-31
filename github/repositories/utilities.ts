@@ -61,6 +61,7 @@ export const multiDownloaderNxDocker = new gh.Repository(
 	"multi-downloader-nx-docker",
 	{
 		name: "multi-downloader-nx-docker",
+		deleteBranchOnMerge: true,
 		description: "Docker image for anidl/multi-downloader-nx",
 		hasIssues: true,
 		securityAndAnalysis: {

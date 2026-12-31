@@ -1,7 +1,7 @@
-# Graph Report - vcs  (2026-12-27)
+# Graph Report - vcs  (2026-12-30)
 
 ## Corpus Check
-- 90 files · ~17,479 words
+- 90 files · ~17,489 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 4, .lock 2, .patch 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `642b70bb`
+- Built from commit: `b1ffa1c9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -49,10 +49,10 @@
 4. `projectIn()` - 15 edges
 5. `subgroup()` - 15 edges
 6. `@pulumi/github` - 14 edges
-7. `ADR 0002: The Forge program declares every repository with an on-prem copy` - 12 edges
-8. `addMainRuleset()` - 10 edges
-9. `with` - 7 edges
-10. `config` - 7 edges
+7. `addMainRuleset()` - 10 edges
+8. `with` - 7 edges
+9. `config` - 7 edges
+10. `@pulumi/pulumi` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Verify with tsc --noEmit and pulumi preview --diff` --semantically_similar_to--> `pulumi job (preview on PR, up on main)`  [INFERRED] [semantically similar]
@@ -63,8 +63,8 @@
   docs/adr/0002-forge-program-declares-on-prem-repos.md → Pulumi.yaml
 - `Create vs import (pulumi import with parent URN)` --references--> `prod stack config`  [INFERRED]
   .claude/skills/add-repo/SKILL.md → Pulumi.prod.yaml
-- `Read secrets from Key Vault step` --references--> `Key Vault unstoppablemango-pulumi`  [EXTRACTED]
-  .github/workflows/ci.yml → docs/adr/0002-forge-program-declares-on-prem-repos.md
+- `Use the glossary's vocabulary` --conceptually_related_to--> `Seed`  [INFERRED]
+  docs/agents/domain.md → CONTEXT.md
 
 ## Import Cycles
 - None detected.
@@ -165,7 +165,7 @@ Cohesion: 0.20
 Nodes (9): backend, url, config, pulumi:tags, description, name, value, runtime (+1 more)
 
 ## Knowledge Gaps
-- **11 isolated node(s):** `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys`, `check-pulumi-plugins`, `@sapslaj/pulumi-gitea` (+6 more)
+- **11 isolated node(s):** `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys`, `@sapslaj/pulumi-gitea`, `SourceRepo` (+6 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 298 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **21 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -178,7 +178,7 @@ _Questions this graph is uniquely positioned to answer:_
   _11 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Nix tooling GitLab groups` be split into smaller, more focused modules?**
   _Cohesion score 0.0798611111111111 - nodes in this community are weakly interconnected._
-- **Why does `@pulumi/pulumi` connect `Package dependencies` to `personal.ts`, `Nix tooling GitLab groups`, `Demos and rulesets`, `GitHub labels and tiers`?**
+- **Why does `@pulumi/pulumi` connect `Package dependencies` to `Nix tooling GitLab groups`, `GitHub labels and tiers`, `personal.ts`, `Demos and rulesets`?**
   _High betweenness centrality (0.106) - this node is a cross-community bridge._
 - **Should `Forked GitHub repos` be split into smaller, more focused modules?**
   _Cohesion score 0.038461538461538464 - nodes in this community are weakly interconnected._

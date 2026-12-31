@@ -77,6 +77,7 @@ export const pulumiProxmox = new gh.Repository(
 	"pulumi-proxmox",
 	{
 		name: "pulumi-proxmox",
+		deleteBranchOnMerge: true,
 		hasIssues: true,
 		securityAndAnalysis: {
 			secretScanning: {

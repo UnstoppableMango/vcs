@@ -221,7 +221,7 @@
 
     "protobufjs": ["protobufjs@7.6.6", "", { "dependencies": { "@protobufjs/aspromise": "^1.1.2", "@protobufjs/base64": "^1.1.2", "@protobufjs/codegen": "^2.0.5", "@protobufjs/eventemitter": "^1.1.1", "@protobufjs/fetch": "^1.1.1", "@protobufjs/float": "^1.0.2", "@protobufjs/path": "^1.1.2", "@protobufjs/pool": "^1.1.0", "@protobufjs/utf8": "^1.1.1", "@types/node": ">=13.7.0", "long": "^5.3.2" }, "hasInstallScript": true }, "sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg=="],
 
-    "pulumi-components": ["pulumi-components@github:UnstoppableMango/pulumi-components#ed64f36", { "dependencies": { "@pulumi/github": "^6.14.0", "@pulumi/gitlab": "^10.1.1", "@pulumi/pulumi": "^3.244.0" } }, "UnstoppableMango-pulumi-components-ed64f36", "sha512-YShANzxsql3UWtfP0hZ/aJYTszSlSWMGgceDfVhJfJbNGhg+ucsnOrLYlKelGUrIk8+B2qTFjNVM65llBDQ8OA=="],
+    "pulumi-components": ["pulumi-components@github:UnstoppableMango/pulumi-components#79ddd76", { "dependencies": { "@pulumi/github": "^6.14.0", "@pulumi/gitlab": "^10.1.1", "@pulumi/pulumi": "^3.244.0" } }, "UnstoppableMango-pulumi-components-79ddd76", "sha512-QNFfwOhLPyHfy9p704+Baf594TP8TN8BpanEop2ceWqfzfT+tu81G1l+45w7EZSovj72DpuIQJZrqQpFNJyjLg=="],
 
     "require-directory": ["require-directory@2.1.1", "", {}, "sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q=="],
 

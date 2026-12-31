@@ -41,6 +41,7 @@ export const imaug = new gh.Repository(
 	"imaug",
 	{
 		name: "imaug",
+		deleteBranchOnMerge: true,
 		description:
 			"Code used in presentations for the Iowa Microsoft Azure User Group",
 		hasIssues: true,
